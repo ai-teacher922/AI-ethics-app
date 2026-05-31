@@ -1,0 +1,354 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  UserCheck, 
+  Link, 
+  Search, 
+  Shield, 
+  Lock, 
+  Brain, 
+  Wrench,
+  Check,
+  Trophy,
+  RefreshCw
+} from 'lucide-react';
+
+const checklistItems = [
+  {
+    id: 1,
+    title: '학문적 정직성 준수',
+    description: 'AI 결과물을 내 것처럼 제출하지 않고, 내 생각과 고민을 최종 결과물에 반영했습니다.',
+    icon: UserCheck,
+    color: 'bg-blue-100 text-blue-600 border-blue-200'
+  },
+  {
+    id: 2,
+    title: 'AI 활용 사실 및 출처 명시',
+    description: 'AI 활용 여부를 투명하게 밝히고, 제시된 통계와 사실의 원출처를 직접 확인하여 표기했습니다.',
+    icon: Link,
+    color: 'bg-indigo-100 text-indigo-600 border-indigo-200'
+  },
+  {
+    id: 3,
+    title: '정보의 진위 여부 검증',
+    description: 'AI의 환각 현상을 경계하고, 제공받은 수치나 날짜 등을 신뢰할 수 있는 출처로 교차 검증했습니다.',
+    icon: Search,
+    color: 'bg-teal-100 text-teal-600 border-teal-200'
+  },
+  {
+    id: 4,
+    title: '저작권과 표절 규정 준수',
+    description: '타인의 창작물을 무단으로 AI에 입력하지 않고, 저작권과 인용 규정을 엄격히 지켰습니다.',
+    icon: Shield,
+    color: 'bg-green-100 text-green-600 border-green-200'
+  },
+  {
+    id: 5,
+    title: '개인 및 민감정보 보호',
+    description: '나 자신이나 타인의 개인정보(성명, 연락처 등)와 비공개 자료를 AI에 입력하지 않았습니다.',
+    icon: Lock,
+    color: 'bg-yellow-100 text-yellow-600 border-yellow-200'
+  },
+  {
+    id: 6,
+    title: '편향성 인식 및 비판적 활용',
+    description: 'AI가 사회적 편견을 가질 수 있음을 인지하고, 결과물을 비판적인 시각으로 검토했습니다.',
+    icon: Brain,
+    color: 'bg-purple-100 text-purple-600 border-purple-200'
+  },
+  {
+    id: 7,
+    title: '보조수단으로 활용',
+    description: 'AI에 맹목적으로 의존하지 않으며, 나의 문제 해결과 학습을 돕는 보조 도구로만 사용했습니다.',
+    icon: Wrench,
+    color: 'bg-rose-100 text-rose-600 border-rose-200'
+  }
+];
+
+export default function App() {
+  const [checkedItems, setCheckedItems] = useState([]);
+  const [showCertificate, setShowCertificate] = useState(false);
+  const [animateProgress, setAnimateProgress] = useState(0);
+  const [studentId, setStudentId] = useState('');
+  const [isConfirmed, setIsConfirmed] = useState(false);
+
+  const progress = (checkedItems.length / checklistItems.length) * 100;
+
+  useEffect(() => {
+    // Smooth progress bar animation
+    const timeout = setTimeout(() => setAnimateProgress(progress), 100);
+    return () => clearTimeout(timeout);
+  }, [progress]);
+
+  const toggleCheck = (id) => {
+    if (checkedItems.includes(id)) {
+      setCheckedItems(checkedItems.filter(item => item !== id));
+    } else {
+      setCheckedItems([...checkedItems, id]);
+    }
+  };
+
+  const getProgressMessage = () => {
+    if (checkedItems.length === 0) return "AI를 활용하기 전, 7가지 규칙을 점검해보세요!";
+    if (checkedItems.length < 3) return "좋은 시작입니다! 남은 항목도 꼼꼼히 확인해주세요.";
+    if (checkedItems.length < 7) return "거의 다 왔어요! 훌륭한 디지털 시민의식이 돋보입니다.";
+    return "완벽합니다! 올바른 AI 활용을 위한 모든 준비를 마쳤습니다.";
+  };
+
+  const resetChecklist = () => {
+    setCheckedItems([]);
+    setShowCertificate(false);
+    setStudentId('');
+    setIsConfirmed(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8 font-sans text-slate-800">
+      <div className="max-w-3xl mx-auto">
+        
+        {/* Header Section */}
+        <div className="text-center mb-10">
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
+            생성형 AI 올바른 활용 <span className="text-indigo-600">체크리스트</span>
+          </h1>
+          <p className="text-slate-600 text-lg">
+            과제 제출 전, 7가지 생성형 AI 윤리를 지켰는지 확인해보세요
+          </p>
+        </div>
+
+        {/* Student ID Input Section */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+          <label htmlFor="studentId" className="block text-sm font-bold text-slate-700 mb-2">
+            학번을 입력해주세요 (필수)
+          </label>
+          <input
+            type="text"
+            id="studentId"
+            value={studentId}
+            onChange={(e) => setStudentId(e.target.value)}
+            placeholder="예: 70922"
+            className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-lg"
+          />
+        </div>
+
+        {/* Progress Section */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8 sticky top-4 z-10">
+          <div className="flex justify-between items-end mb-2">
+            <div>
+              <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wider mb-1">진행 상황</p>
+              <p className="text-slate-700 font-medium">{getProgressMessage()}</p>
+            </div>
+            <div className="text-3xl font-bold text-slate-900">
+              {checkedItems.length}<span className="text-slate-400 text-xl">/7</span>
+            </div>
+          </div>
+          
+          <div className="h-4 bg-slate-100 rounded-full overflow-hidden mt-4">
+            <div 
+              className={`h-full rounded-full transition-all duration-700 ease-out flex items-center justify-end pr-2
+                ${progress === 100 ? 'bg-gradient-to-r from-emerald-400 to-emerald-500' : 'bg-gradient-to-r from-indigo-500 to-purple-500'}
+              `}
+              style={{ width: `${animateProgress}%` }}
+            >
+              {progress > 10 && <div className="w-1.5 h-1.5 bg-white rounded-full opacity-50 animate-pulse"></div>}
+            </div>
+          </div>
+        </div>
+
+        {/* Checklist Cards */}
+        <div className="space-y-4 mb-10">
+          {checklistItems.map((item) => {
+            const isChecked = checkedItems.includes(item.id);
+            const Icon = item.icon;
+            
+            return (
+              <div 
+                key={item.id}
+                onClick={() => toggleCheck(item.id)}
+                className={`
+                  relative group cursor-pointer overflow-hidden
+                  rounded-2xl border-2 transition-all duration-300 ease-in-out p-5 sm:p-6
+                  ${isChecked 
+                    ? 'bg-emerald-50 border-emerald-400 shadow-md transform scale-[1.01]' 
+                    : 'bg-white border-slate-200 hover:border-indigo-300 hover:shadow-sm'
+                  }
+                `}
+              >
+                <div className="flex items-start gap-4">
+                  <div className={`
+                    shrink-0 w-12 h-12 rounded-full flex items-center justify-center border-2 transition-colors duration-300
+                    ${isChecked 
+                      ? 'bg-emerald-500 border-emerald-500 text-white' 
+                      : item.color
+                    }
+                  `}>
+                    {isChecked ? <Check className="w-6 h-6" strokeWidth={3} /> : <Icon className="w-6 h-6" />}
+                  </div>
+                  
+                  <div className="flex-1 pt-1">
+                    <h3 className={`text-lg font-bold transition-colors duration-300 ${isChecked ? 'text-emerald-900' : 'text-slate-900'}`}>
+                      {item.title}
+                    </h3>
+                    <p className={`mt-1 text-sm sm:text-base transition-colors duration-300 ${isChecked ? 'text-emerald-700' : 'text-slate-600'}`}>
+                      {item.description}
+                    </p>
+                  </div>
+
+                  {/* Checkbox visual indicator */}
+                  <div className={`
+                    shrink-0 w-6 h-6 rounded border-2 flex items-center justify-center mt-2 transition-all duration-300
+                    ${isChecked ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300 group-hover:border-indigo-400'}
+                  `}>
+                    {isChecked && <Check className="w-4 h-4 text-white" strokeWidth={4} />}
+                  </div>
+                </div>
+                
+                {/* Background success fill animation */}
+                <div className={`
+                  absolute inset-0 bg-emerald-400 opacity-0 pointer-events-none transition-opacity duration-300
+                  ${isChecked ? 'opacity-[0.03]' : ''}
+                `}></div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Warning Section for < 7 items */}
+        {progress < 100 && (
+          <div className="mb-8 p-6 rounded-2xl border-2 border-amber-200 bg-amber-50 flex flex-col sm:flex-row items-center gap-4 text-amber-800 shadow-sm transition-all duration-300">
+            {/* Sad AI SVG */}
+            <svg viewBox="0 0 100 100" className="w-16 h-16 drop-shadow-sm flex-shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="60" height="50" rx="10" fill="#FCD34D" stroke="#D97706" strokeWidth="3"/>
+              <rect x="26" y="26" width="48" height="38" rx="6" fill="#FFFBEB"/>
+              <path d="M50 20v-8l10-5" stroke="#D97706" strokeWidth="3" strokeLinecap="round"/>
+              <circle cx="60" cy="7" r="4" fill="#EF4444" />
+              <line x1="36" y1="38" x2="44" y2="42" stroke="#92400E" strokeWidth="4" strokeLinecap="round"/>
+              <line x1="64" y1="38" x2="56" y2="42" stroke="#92400E" strokeWidth="4" strokeLinecap="round"/>
+              <path d="M42 52c4-4 12-4 16 0" stroke="#92400E" strokeWidth="4" strokeLinecap="round"/>
+            </svg>
+            <p className="text-lg font-medium text-center sm:text-left">
+              <strong className="text-amber-900">{studentId || '____ '}</strong> 학생은 7가지 항목을 모두 준수하여 <br className="hidden sm:block" />
+              <strong className="text-amber-900">'AI 윤리 실천 인증마크'</strong>를 획득하세요.
+            </p>
+          </div>
+        )}
+
+        {/* Final Confirmation Checkbox */}
+        {progress === 100 && (
+          <div 
+            onClick={() => setIsConfirmed(!isConfirmed)}
+            className={`
+              mb-8 relative overflow-hidden rounded-2xl border-2 cursor-pointer transition-all duration-300 shadow-sm
+              ${isConfirmed 
+                ? 'bg-gradient-to-r from-indigo-50 via-white to-indigo-50 border-indigo-500' 
+                : 'bg-white border-slate-300 border-dashed hover:border-indigo-400 hover:bg-slate-50'}
+            `}
+          >
+            {/* 좌측 액센트 바 */}
+            <div className={`absolute top-0 left-0 w-2 h-full transition-colors duration-300 ${isConfirmed ? 'bg-indigo-500' : 'bg-transparent'}`}></div>
+            
+            <div className="p-6 sm:p-8 flex items-center gap-5">
+              <div className={`
+                shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all duration-300 shadow-inner
+                ${isConfirmed ? 'bg-indigo-600 border-indigo-600' : 'bg-slate-100 border-slate-300'}
+              `}>
+                {isConfirmed && <Check className="w-5 h-5 text-white" strokeWidth={4} />}
+              </div>
+              
+              <div className="flex-1 relative z-10">
+                <p className="text-lg sm:text-xl font-medium text-slate-800 leading-relaxed">
+                  <strong className="text-indigo-700 font-extrabold text-xl px-2 py-1 bg-indigo-100/80 rounded-md mr-1 border border-indigo-200">
+                    {studentId || '____ '}
+                  </strong> 
+                  학생은 위 내용이 사실과 다름 없음을 확인합니다.
+                </p>
+                <p className={`text-sm mt-1 transition-colors ${isConfirmed ? 'text-indigo-600 font-semibold' : 'text-slate-500'}`}>
+                  {isConfirmed ? '✓ 최종 서약이 완료되었습니다.' : '체크박스를 클릭하여 최종 서약을 완료해주세요.'}
+                </p>
+              </div>
+            </div>
+
+            {/* 배경 워터마크 아이콘 */}
+            {isConfirmed && (
+              <div className="absolute right-0 bottom-0 opacity-[0.04] pointer-events-none transform translate-x-4 translate-y-4">
+                <Shield className="w-32 h-32 text-indigo-900" />
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Completion Button */}
+        {progress === 100 && !showCertificate && (
+          <div className={`text-center ${studentId && isConfirmed ? 'animate-bounce' : ''}`}>
+            <button 
+              disabled={!studentId || !isConfirmed}
+              onClick={() => setShowCertificate(true)}
+              className={`
+                font-bold py-4 px-8 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center gap-2 mx-auto text-lg
+                ${studentId && isConfirmed 
+                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer' 
+                  : 'bg-slate-300 text-slate-500 cursor-not-allowed'}
+              `}
+            >
+              <Trophy className="w-6 h-6" />
+              {(!studentId || !isConfirmed) ? '학번 입력 및 서약을 완료해주세요' : '나의 윤리 실천 인증마크 발급받기'}
+            </button>
+          </div>
+        )}
+
+        {/* Certificate Modal */}
+        {showCertificate && (
+          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div id="certificate-content" className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden transform transition-all animate-in fade-in zoom-in duration-500">
+              <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-center relative overflow-hidden">
+                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white opacity-10 rounded-full blur-2xl"></div>
+                <div className="absolute bottom-0 left-0 -mb-4 -ml-4 w-24 h-24 bg-white opacity-10 rounded-full blur-xl"></div>
+                
+                {/* Happy AI with Heart SVG */}
+                <svg viewBox="0 0 100 100" className="w-24 h-24 mx-auto mb-4 drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="15" y="15" width="70" height="55" rx="12" fill="#818CF8" stroke="#4F46E5" strokeWidth="3"/>
+                  <rect x="23" y="23" width="54" height="39" rx="6" fill="#EEF2FF"/>
+                  <path d="M50 15V5M50 5a5 5 0 100-10 5 5 0 000 10z" stroke="#818CF8" strokeWidth="3" fill="#FDE047" strokeLinecap="round"/>
+                  <path d="M35 35c0-4 6-4 6 0M59 35c0-4 6-4 6 0" stroke="#3730A3" strokeWidth="4" strokeLinecap="round" fill="none"/>
+                  <path d="M40 45c5 6 15 6 20 0" stroke="#3730A3" strokeWidth="4" strokeLinecap="round"/>
+                  {/* Cute Heart */}
+                  <path d="M50 62 C50 62 40 50 28 50 C16 50 16 64 16 70 C16 82 50 96 50 96 C50 96 84 82 84 70 C84 64 84 50 72 50 C60 50 50 62 50 62 Z" fill="#F43F5E" stroke="#E11D48" strokeWidth="2" strokeLinejoin="round" className="animate-pulse"/>
+                </svg>
+
+                <h2 className="text-3xl font-extrabold text-white mb-2">AI 윤리 실천 인증마크</h2>
+                <div className="inline-block px-5 py-1.5 bg-white/20 rounded-full text-white font-bold tracking-widest mt-2 mb-2 backdrop-blur-sm shadow-inner">
+                  {studentId}
+                </div>
+              </div>
+              
+              <div className="p-8">
+                <p className="text-slate-600 text-center mb-6 leading-relaxed">
+                  위 사람(<strong className="text-indigo-700 text-lg">{studentId}</strong>)은 학문적 정직성을 준수하며, 생성형 AI를 활용함에 있어 제시된 <strong>7가지 윤리 원칙</strong>을 
+                  모두 숙지하고 실천할 것을 확인하였기에 이 인증마크를 발급합니다.
+                </p>
+                
+                {/* 하단 버튼 영역 */}
+                <div className="flex justify-between items-center border-t border-slate-100 pt-6">
+                  <button 
+                    onClick={resetChecklist}
+                    className="flex items-center gap-2 text-slate-500 hover:text-indigo-600 font-medium transition-colors"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                    다시하기
+                  </button>
+                  
+                  <button 
+                    onClick={() => setShowCertificate(false)}
+                    className="flex items-center gap-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-2 px-6 rounded-lg transition-colors"
+                  >
+                    확인 및 닫기
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}
